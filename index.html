@@ -3,689 +3,359 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjeevikumar S | AI Engineer × CyberSecurity</title>
-    <meta name="description" content="Portfolio of Sanjeevikumar S – AI Engineer, LLM Systems, AI × CyberSecurity.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sanjeev | AI Engineer &amp; Agentic Systems Developer</title>
+    <meta name="description"
+        content="Portfolio of Sanjeev — AI Engineer and Agentic Systems Developer (LLM agents, RAG, MCP, AI security), told as a journey through an interactive fantasy realm.">
+    <meta name="theme-color" content="#05070c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <script>
-        window.addEventListener('error', function (e) {
-            let div = document.getElementById('debug-errors');
-            if (!div) {
-                div = document.createElement('div');
-                div.id = 'debug-errors';
-                div.style.cssText = 'position:fixed; top:0; left:0; z-index:999999; background:red; color:white; padding:10px; font-size:16px; font-weight:bold; width:100%; word-wrap:break-word;';
-                document.body.appendChild(div);
-            }
-            div.innerHTML += e.message + ' at ' + e.filename + ':' + e.lineno + '<br>';
-        });
-    </script>
-
-    <link rel="stylesheet" href="styles.css?v=7">
-
-
-    <!-- External Libs -->
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/countup.js@2.6.2/dist/countUp.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css?v=19">
+    <link rel="modulepreload" href="js/main.js?v=11">
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Global UI Elements -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-ring" id="cursor-ring"></div>
-    <div class="noise-overlay"></div>
+    <!-- The living world (Three.js). Falls back to a drawn chart when WebGL is unavailable. -->
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="world-fallback" aria-hidden="true"><canvas id="fallback-map"></canvas></div>
+    <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="house-wash" aria-hidden="true"></div>
+    <div class="atmos" aria-hidden="true"></div>
+    <div class="fog-wipe" id="fog-wipe" aria-hidden="true"></div>
 
-    <nav class="navbar" id="navbar">
-        <div class="nav-inner">
-            <a class="nav-brand" href="#hero">
-                <img src="https://avatars.githubusercontent.com/u/148964317?v=4" alt="Avatar" class="nav-avatar">
-                <span>Sanjeevikumar S</span>
-            </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact" class="nav-cta">Contact</a></li>
-            </ul>
-            <div class="nav-active-tracker" id="nav-tracker"></div>
-            <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
-                <i class="fa-solid fa-bars"></i>
+    <!-- Top bar: not a menu, just identity + the two world controls -->
+    <header class="topbar" id="topbar">
+        <a class="brand" href="#hero" aria-label="Sanjeevikumar S — back to the start">
+            <img class="brand-avatar" src="my_picture.JPG" alt="" width="76" height="76">
+            <span>Sanjeevikumar S</span>
+        </a>
+        <div class="top-actions">
+            <div id="house-switch"></div>
+            <button class="chip-btn chip-gold" id="btn-map" type="button" aria-haspopup="dialog"
+                aria-controls="map-overlay">
+                <i class="fa-solid fa-map" aria-hidden="true"></i><span>Map</span>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- ====== HERO ====== -->
-    <section id="hero" class="hero">
-        <div id="tsparticles"></div>
-        <div class="hero-blob blob-1"></div>
-        <div class="hero-blob blob-2"></div>
-        <div class="dot-grid"></div>
-        <div class="hero-inner">
-            <div class="hero-text reveal">
-                <h1>Hi, I'm <span class="gradient-text">Sanjeevikumar S</span></h1>
-                <p class="hero-role"><span id="typed-text"></span><span class="typed-cursor">|</span></p>
-                <p class="hero-bio">
-                    Persistent AI and Data Science professional applying solutions to CyberSecurity data challenges —
-                    building systems that are hard to fool, hard to drift, and easy to trust.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="Sanjeevikumar_S_Resume.pdf" target="_blank" class="btn btn-outline" download>
-                        <i class="fa-regular fa-file-pdf"></i> Resume
-                    </a>
-                    <a href="https://github.com/sanjeev1508" target="_blank" class="btn btn-outline">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/sanjeevikumar-s-737951282/" target="_blank"
-                        class="btn btn-outline">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
-                    </a>
+    <!-- Persistent miniature chart: always shows where you are -->
+    <aside class="minimap" id="minimap" aria-label="Miniature map of the realm">
+        <div class="mini-frame">
+            <canvas id="mini-canvas" aria-hidden="true"></canvas>
+            <div class="mini-markers" id="mini-markers"></div>
+            <div class="mini-compass" aria-hidden="true">N</div>
+        </div>
+        <div class="mini-label" id="mini-label">The Wall</div>
+    </aside>
+
+    <!-- Full chart overlay: the main navigation system -->
+    <div class="map-overlay" id="map-overlay" role="dialog" aria-modal="true" aria-label="Chart of the realm" hidden>
+        <div class="map-sheet">
+            <button class="map-close" id="map-close" type="button" aria-label="Close the map"><i
+                    class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <h2 class="map-title">Chart of the Realm</h2>
+            <p class="map-sub">Choose a kingdom to travel there.</p>
+            <div class="map-body">
+                <div class="map-stage" id="map-stage">
+                    <canvas id="map-canvas" aria-hidden="true"></canvas>
+                    <div class="map-markers" id="map-markers"></div>
                 </div>
-            </div>
-            <div class="hero-photo reveal" style="animation-delay:.15s">
-                <div class="photo-ring">
-                    <img src="https://avatars.githubusercontent.com/u/148964317?v=4" alt="Sanjeevikumar S">
-                </div>
+                <ol class="map-list" id="map-list"></ol>
             </div>
         </div>
-        <!-- Scroll cue -->
-        <a href="#about" class="scroll-cue" aria-label="Scroll down">
-            <i class="fa-solid fa-chevron-down"></i>
-        </a>
-    </section>
-
-    <!-- ====== ABOUT ====== -->
-    <section id="about" class="section about-section">
-        <div class="container">
-            <div class="about-wrap reveal">
-                <div class="about-left">
-                    <div class="section-label">Who I Am</div>
-                    <h2>Building AI That <span class="gradient-text">Earns Trust</span></h2>
-                    <p>
-                        I am an AI &amp; Machine Learning engineer specialized in constructing LLM-aligned, agentic, and
-                        security-focused AI systems. My focus lies at the intersection of advanced deep learning and
-                        cybersecurity, building robust intelligence architectures that are resilient against drift and
-                        adversarial threats.
-                    </p>
-                </div>
-                <div class="about-right">
-                    <div class="about-stats-grid">
-                        <div class="about-stat-card tilt-3d">
-                            <i class="fa-solid fa-code-branch icon-accent"></i>
-                            <span class="stat-num" data-count="18">0</span>
-                            <span class="stat-lbl">GitHub Repos</span>
-                        </div>
-                        <div class="about-stat-card tilt-3d">
-                            <i class="fa-solid fa-trophy icon-gold"></i>
-                            <span class="stat-num" data-count="3">0</span>
-                            <span class="stat-lbl">National Wins</span>
-                        </div>
-                        <div class="about-stat-card tilt-3d">
-                            <i class="fa-solid fa-shield-halved icon-blue"></i>
-                            <span class="stat-num" data-count="4" data-suffix="+">0</span>
-                            <span class="stat-lbl">AI Security Projects</span>
-                        </div>
-                        <div class="about-stat-card tilt-3d">
-                            <i class="fa-solid fa-laptop-code icon-purple"></i>
-                            <span class="stat-num" data-count="6" data-suffix="+">0</span>
-                            <span class="stat-lbl">Months Experience</span>
-                        </div>
-                    </div>
-                    <div class="code-block">
-                        <pre><code id="json-typewriter"></code><span class="typed-cursor">|</span></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ====== PROJECTS ====== -->
-    <section id="projects" class="section projects-section">
-        <div class="container">
-            <h2 class="section-title reveal">Featured <span class="gradient-text">Projects</span></h2>
-
-            <div class="project-filters reveal">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="llm">LLM Alignment</button>
-                <button class="filter-btn" data-filter="rl">RL Control</button>
-                <button class="filter-btn" data-filter="sec">AI × Security</button>
-            </div>
-
-            <div class="projects-featured reveal">
-                <!-- Featured Large Card -->
-                <div class="proj-card proj-card-lg tilt-3d" data-category="llm">
-                    <div class="proj-card-top">
-                        <span class="proj-badge">LLM Alignment</span>
-                        <div class="proj-links">
-                            <a href="https://github.com/sanjeev1508/Model-Deviation-Summarizer" target="_blank"
-                                title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3>Edge Extension — Model Deviation Summarizer</h3>
-                    <p>A local-first Edge browser extension with a FastAPI backend that analyzes AI conversations using
-                        vector alignment metrics and reconstructs optimized expert prompts to correct model deviation
-                        from user intent. Detects semantic drift across conversation turns and auto-generates corrective
-                        prompts.</p>
-                    <div class="proj-pipeline">
-                        <span>User Intent</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Vector Alignment Engine</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Drift Score</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Corrective Prompt</span>
-                    </div>
-                    <div class="proj-tags">
-                        <span class="tag-chip">JavaScript</span>
-                        <span class="tag-chip">FastAPI</span>
-                        <span class="tag-chip">Vector Alignment</span>
-                        <span class="tag-chip">LLM Tooling</span>
-                    </div>
-                    <div class="proj-action-btns" style="margin-top: 20px; display: flex; gap: 12px;">
-                        <a href="https://github.com/sanjeev1508/Model-Deviation-Summarizer" target="_blank"
-                            class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;"><i
-                                class="fa-solid fa-code"></i> Code</a>
-                    </div>
-                </div>
-
-                <!-- Featured Large Card 2 -->
-                <div class="proj-card proj-card-lg tilt-3d" data-category="rl">
-                    <div class="proj-card-top">
-                        <span class="proj-badge">RL × Control</span>
-                        <div class="proj-links">
-                            <a href="https://github.com/sanjeev1508/TD3-Based-PI-Gain-Tuning" target="_blank"
-                                title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
-                        </div>
-                    </div>
-                    <h3>TD3-Based PI Gain Tuning</h3>
-                    <p>Applied Twin Delayed Deep Deterministic Policy Gradient (TD3) to auto-tune PI controller gains on
-                        a 2nd-order hydraulic actuator, without exposing plant parameters to the agent. Achieved 35%
-                        reduction in overshoot and 37% improvement in ITAE.</p>
-                    <div class="proj-pipeline">
-                        <span>Gymnasium Env</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>TD3 Agent</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>[α, β] Correction</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Kp/Ki Tuned</span>
-                    </div>
-                    <div class="proj-tags">
-                        <span class="tag-chip">Python</span>
-                        <span class="tag-chip">PyTorch</span>
-                        <span class="tag-chip">Stable-Baselines3</span>
-                        <span class="tag-chip">Gymnasium</span>
-                    </div>
-                    <div class="proj-action-btns" style="margin-top: 20px; display: flex; gap: 12px;">
-                        <a href="https://github.com/sanjeev1508/TD3-Based-PI-Gain-Tuning" target="_blank"
-                            class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;"><i
-                                class="fa-solid fa-code"></i> Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grid of smaller projects -->
-            <div class="projects-grid reveal">
-                <div class="proj-card tilt-3d" data-category="sec">
-                    <div class="proj-card-icon-area">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div class="proj-card-body">
-                        <div class="proj-card-top">
-                            <span class="proj-badge">AI × Security</span>
-                            <div class="proj-links">
-                                <a href="https://github.com/sanjeev1508/AI-Driven-ZeroDay-SOC-Monitoring-Tool"
-                                    target="_blank" title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <h3>AI-Driven ZeroDay SOC Monitoring Tool</h3>
-                        <p>4-agent modular SOC system: Log Collector → Threat Intel Scraper → Synthetic Attacker
-                            Generator → Alert Manager. Stores threat embeddings in Qdrant for real-time semantic alert
-                            matching and zero-day pattern detection.</p>
-                        <div class="proj-pipeline">
-                            <span>Log Collector</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span>Threat Intel</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span>Synthetic Attacker</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span>Alert Manager</span>
-                        </div>
-                        <div class="proj-tags">
-                            <span class="tag-chip">Multi-Agent</span>
-                            <span class="tag-chip">Qdrant</span>
-                            <span class="tag-chip">FastAPI</span>
-                            <span class="tag-chip">Python</span>
-                            <span class="tag-chip">LLM</span>
-                        </div>
-                        <div class="proj-action-btns" style="margin-top: 20px; display: flex; gap: 12px;">
-                            <a href="https://github.com/sanjeev1508/AI-Driven-ZeroDay-SOC-Monitoring-Tool"
-                                target="_blank" class="btn btn-outline"
-                                style="padding: 8px 16px; font-size: 0.85rem;"><i class="fa-solid fa-code"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="text-center reveal">
-                <a href="https://github.com/sanjeev1508" target="_blank" class="btn btn-outline">
-                    <i class="fa-brands fa-github"></i> See All 18 Repositories
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== SKILLS ====== -->
-    <section id="skills" class="section skills-section">
-        <div class="container">
-            <h2 class="section-title reveal">Core <span class="gradient-text">Proficiencies</span></h2>
-
-            <div class="skills-matrix reveal">
-                <!-- AI Technologies -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
-                        <h3>AI Technologies</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Model Finetuning"><i class="fa-solid fa-sliders"
-                                style="color: #6366f1;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="NLP"><i class="fa-solid fa-language"
-                                style="color: #0ea5e9;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="RAG"><i class="fa-solid fa-network-wired"
-                                style="color: #a855f7;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="MCP"><i class="fa-solid fa-puzzle-piece"
-                                style="color: #10b981;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="Agentic-AI"><i class="fa-solid fa-robot"
-                                style="color: #f59e0b;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="A2A Protocol"><i class="fa-solid fa-right-left"
-                                style="color: #ef4444;"></i></div>
-                    </div>
-                </div>
-
-                <!-- Big Data & Analytics Tools -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon data-icon"><i class="fa-solid fa-chart-line"></i></div>
-                        <h3>Big Data &amp; Analytics Tools</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Debezium"><img
-                                src="https://debezium.io/assets/images/color_white_debezium_type_600px.png"
-                                style="width:28px; height:auto; filter: brightness(0) invert(1);" alt="Debezium"></div>
-                        <div class="skill-icon-item" data-tooltip="Kafka"><i
-                                class="devicon-apachekafka-original colored"></i></div>
-                        <div class="skill-icon-item" data-tooltip="ZooKeeper"><i class="fa-solid fa-sitemap"
-                                style="color: #fcd34d;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="PowerBI"><img
-                                src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Power_bi_logo_black.svg"
-                                style="width:28px; height:auto; filter: brightness(0) invert(1);" alt="PowerBI"></div>
-                    </div>
-                </div>
-
-                <!-- Cloud, Containerization & Version Control -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon tools-icon"><i class="fa-solid fa-cloud"></i></div>
-                        <h3>Cloud, Containerization &amp; Version Control</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Docker"><i class="devicon-docker-plain colored"></i>
-                        </div>
-                        <div class="skill-icon-item" data-tooltip="AWS"><i
-                                class="devicon-amazonwebservices-original colored"></i></div>
-                        <div class="skill-icon-item" data-tooltip="Git"><i class="devicon-git-plain colored"></i></div>
-                    </div>
-                </div>
-
-                <!-- Programming Languages -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon sec-icon"><i class="fa-solid fa-code"></i></div>
-                        <h3>Programming Languages</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Python"><i class="devicon-python-plain colored"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Database -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon data-icon"><i class="fa-solid fa-database"></i></div>
-                        <h3>Database</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Firebase"><i
-                                class="devicon-firebase-plain colored"></i></div>
-                        <div class="skill-icon-item" data-tooltip="MySQL"><i class="devicon-mysql-plain colored"></i>
-                        </div>
-                        <div class="skill-icon-item" data-tooltip="PostgreSQL"><i
-                                class="devicon-postgresql-plain colored"></i></div>
-                    </div>
-                </div>
-
-                <!-- Soft Skills -->
-                <div class="skill-row">
-                    <div class="skill-row-header">
-                        <div class="skill-icon"><i class="fa-solid fa-users"></i></div>
-                        <h3>Soft Skills</h3>
-                    </div>
-                    <div class="skill-row-content">
-                        <div class="skill-icon-item" data-tooltip="Adaptability"><i class="fa-solid fa-arrows-spin"
-                                style="color: #0ea5e9;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="Team Collaboration"><i
-                                class="fa-solid fa-people-group" style="color: #8b5cf6;"></i></div>
-                        <div class="skill-icon-item" data-tooltip="Communication"><i class="fa-solid fa-comments"
-                                style="color: #10b981;"></i></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== EXPERIENCE ====== -->
-    <section id="experience" class="section experience-section">
-        <div class="container">
-            <h2 class="section-title reveal">Work <span class="gradient-text">Experience</span></h2>
-
-            <div class="exp-card reveal">
-                <div class="exp-card-left">
-                    <div class="exp-role">AI &amp; CyberSecurity Intern</div>
-                    <div class="exp-company"><a href="https://sq1.security/" target="_blank" rel="noopener">SQ1 Security
-                            Private Limited</a></div>
-                    <div class="exp-period">
-                        <i class="fa-regular fa-calendar"></i>
-                        Jun 2025 &ndash; Nov 2025 &nbsp;&middot;&nbsp; 6 months
-                    </div>
-                </div>
-                <div class="exp-card-right">
-                    <div class="exp-domains-label">Domains Explored</div>
-                    <div class="exp-domains">
-                        <span class="exp-domain">RAG Systems</span>
-                        <span class="exp-domain">LLM Orchestration</span>
-                        <span class="exp-domain">Agentic Pipelines</span>
-                        <span class="exp-domain">CVE Intelligence</span>
-                        <span class="exp-domain">Policy Classification</span>
-                        <span class="exp-domain">Semantic Retrieval</span>
-                        <span class="exp-domain">Biomedical NER</span>
-                        <span class="exp-domain">ICD Coding</span>
-                        <span class="exp-domain">MCP Servers</span>
-                        <span class="exp-domain">Zero-Shot NLP</span>
-                        <span class="exp-domain">Vector Search</span>
-                        <span class="exp-domain">Threat Modelling</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== EDUCATION ====== -->
-    <section id="education" class="section education-section">
-        <div class="container">
-            <h2 class="section-title reveal">Education</h2>
-            <div class="edu-timeline reveal">
-
-                <div class="edu-entry primary">
-                    <div class="edu-year-block">
-                        <span class="edu-year">2022</span>
-                        <span class="edu-year-end">Present</span>
-                    </div>
-                    <div class="edu-connector">
-                        <div class="edu-node"></div>
-                        <div class="edu-line"></div>
-                    </div>
-                    <div class="edu-details">
-                        <div class="edu-tag">Pursuing · Integrated M.Sc.</div>
-                        <h3>Artificial Intelligence &amp; Machine Learning</h3>
-                        <p class="edu-inst"><a href="https://www.cit.edu.in/" target="_blank" rel="noopener">Coimbatore
-                                Institute of Technology</a></p>
-                        <div class="edu-badge-row">
-                            <span class="edu-badge gpa">CGPA &nbsp;<strong>8.63</strong> / 10</span>
-                            <span class="edu-badge track">Sem 7 of 10</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="edu-entry">
-                    <div class="edu-year-block">
-                        <span class="edu-year">2021</span>
-                        <span class="edu-year-end">2022</span>
-                    </div>
-                    <div class="edu-connector">
-                        <div class="edu-node"></div>
-                    </div>
-                    <div class="edu-details">
-                        <div class="edu-tag">Completed · HSC</div>
-                        <h3>Higher Secondary Education</h3>
-                        <p class="edu-inst"><a href="https://mahendra.org/schools/mmhss_ka.html" target="_blank"
-                                rel="noopener">Mahendra Matric Hr Sec School, Namakkal</a></p>
-                        <div class="edu-badge-row">
-                            <span class="edu-badge gpa">Score &nbsp;<strong>89.4%</strong></span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== ACHIEVEMENTS ====== -->
-    <section id="achievements" class="section achievements-section">
-        <div class="container">
-            <h2 class="section-title reveal">Achievements</h2>
-            <div class="achievements-list reveal">
-                <div class="ach-item">
-                    <div class="ach-medal gold"><i class="fa-solid fa-medal"></i></div>
-                    <div class="ach-text">
-                        <h3><a href="https://www.linkedin.com/posts/sanjeevikumar-s-737951282_techstars-startupweekend-sustainability-activity-7142482068285865984-F1Vr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAETW69sBcJHj5iMO27tws30WTqWk3NQYSoQ"
-                                target="_blank" rel="noopener"
-                                style="color:inherit;text-decoration:none;border-bottom:1.5px dotted currentColor;">1st
-                                Prize — TechStars Startup Weekend Sustainability</a></h3>
-                        <p>2024</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <div class="ach-medal gold"><i class="fa-solid fa-medal"></i></div>
-                    <div class="ach-text">
-                        <h3><a href="https://www.linkedin.com/posts/m-sc-artificial-intelligence-and-machine-learning-cit_mscaiml-studentachievement-proudmoment-ugcPost-7252703614400438272-xLOS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAETW69sBcJHj5iMO27tws30WTqWk3NQYSoQ"
-                                target="_blank" rel="noopener"
-                                style="color:inherit;text-decoration:none;border-bottom:1.5px dotted currentColor;">1st
-                                Place — Impairathon 2024 by StartupTN</a></h3>
-                        <p>Competed against 360+ teams nationally</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <div class="ach-medal silver"><i class="fa-solid fa-award"></i></div>
-                    <div class="ach-text">
-                        <h3>Finalist — Shaastra Programming Contest 2025</h3>
-                        <p>IIT Madras</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== CONTACT ====== -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <div class="contact-wrap reveal">
-                <div class="section-label">Let's Talk</div>
-                <h2>Open to <span class="gradient-text">Collaborations</span> & Roles</h2>
-                <p>I'm actively looking for research collaborations and full-time/internship roles in AI × Security.
-                    Feel free to reach out!</p>
-                <div class="contact-links">
-                    <a href="mailto:sanjeevikumar15@gmail.com" class="btn btn-primary"><i
-                            class="fa-regular fa-envelope"></i> sanjeevikumar15@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/sanjeevikumar-s-737951282/" target="_blank"
-                        class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                    <a href="https://github.com/sanjeev1508" target="_blank" class="btn btn-outline"><i
-                            class="fa-brands fa-github"></i> GitHub</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== FOOTER ====== -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>Designed &amp; built by <strong>Sanjeevikumar S</strong> &nbsp;&middot;&nbsp; 2026</p>
-            <div class="footer-terminal">
-                <span class="term-ps1">sanjeev@ai-lab:~$</span>
-                <span>git push origin main --force-with-lease</span>
-                <span class="term-cursor"></span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ====== XAN COMPANION (SCORPION) ====== -->
-    <div id="xan-companion" class="xan-companion" aria-label="Chat with Xan AI">
-        <div id="scorp-rotator">
-            <div id="xan-scorpio-anim-container">
-                <svg id="xan-scorpio-svg" viewBox="-80 -100 160 220" width="80" height="110">
-                    <defs>
-                        <filter id="neonGlow2" x="-50%" y="-50%" width="200%" height="200%">
-                            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
-                            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur2" />
-                            <feMerge>
-                                <feMergeNode in="blur2" />
-                                <feMergeNode in="blur1" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                        <linearGradient id="scorpGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#38bdf8" />
-                            <stop offset="50%" stop-color="#7c3aed" />
-                            <stop offset="100%" stop-color="#ec4899" />
-                        </linearGradient>
-                    </defs>
-                    <g filter="url(#neonGlow2)" stroke="url(#scorpGrad2)" stroke-width="2.5" fill="rgba(13,17,32,0.8)"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <g transform="translate(-15, -10)">
-                            <g class="sc-leg l1">
-                                <path d="M0,0 L-25,-20 L-40,-5" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(-16, 2)">
-                            <g class="sc-leg l2">
-                                <path d="M0,0 L-30,-5 L-45,15" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(-15, 14)">
-                            <g class="sc-leg l3">
-                                <path d="M0,0 L-28,10 L-40,30" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(-12, 26)">
-                            <g class="sc-leg l4">
-                                <path d="M0,0 L-20,20 L-30,45" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(15, -10)">
-                            <g class="sc-leg r1">
-                                <path d="M0,0 L25,-20 L40,-5" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(16, 2)">
-                            <g class="sc-leg r2">
-                                <path d="M0,0 L30,-5 L45,15" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(15, 14)">
-                            <g class="sc-leg r3">
-                                <path d="M0,0 L28,10 L40,30" fill="none" />
-                            </g>
-                        </g>
-                        <g transform="translate(12, 26)">
-                            <g class="sc-leg r4">
-                                <path d="M0,0 L20,20 L30,45" fill="none" />
-                            </g>
-                        </g>
-                        <g class="sc-arm left" transform="translate(-12, -25)">
-                            <path d="M0,0 L-20,-25 L-10,-45" fill="none" />
-                            <g transform="translate(-10, -45)">
-                                <g class="sc-pincer-inner">
-                                    <path d="M0,0 C-5,-10 5,-25 15,-20 C10,-15 5,-5 0,0" fill="rgba(56,189,248,0.3)" />
-                                </g>
-                                <g class="sc-pincer-outer">
-                                    <path d="M0,0 C-15,-10 -20,-25 -10,-35 C-5,-25 -5,-10 0,0"
-                                        fill="rgba(124,58,237,0.3)" />
-                                </g>
-                            </g>
-                        </g>
-                        <g class="sc-arm right" transform="translate(12, -25)">
-                            <path d="M0,0 L20,-25 L10,-45" fill="none" />
-                            <g transform="translate(10, -45)">
-                                <g class="sc-pincer-inner">
-                                    <path d="M0,0 C5,-10 -5,-25 -15,-20 C-10,-15 -5,-5 0,0"
-                                        fill="rgba(56,189,248,0.3)" />
-                                </g>
-                                <g class="sc-pincer-outer">
-                                    <path d="M0,0 C15,-10 20,-25 10,-35 C5,-25 5,-10 0,0" fill="rgba(124,58,237,0.3)" />
-                                </g>
-                            </g>
-                        </g>
-                        <g transform="translate(0, 30)">
-                            <g class="sc-tail">
-                                <path d="M0,0 Q10,15 0,35 Q-10,55 0,80" fill="none" stroke-width="4" />
-                                <path d="M-6,80 L6,80 L0,105 Z" fill="rgba(56,189,248,0.5)" />
-                            </g>
-                        </g>
-                        <path d="M-12,-25 Q0,-35 12,-25 L16,15 Q0,40 -16,15 Z" />
-                        <path d="M-6,-15 L6,-15 L10,5 L0,20 L-10,5 Z" fill="rgba(124,58,237,0.4)" stroke-width="1.5" />
-                        <circle cx="-5" cy="-22" r="2.5" fill="#38bdf8" stroke="none" />
-                        <circle cx="5" cy="-22" r="2.5" fill="#38bdf8" stroke="none" />
-                    </g>
-                </svg>
-            </div>
-        </div>
-        <span class="xan-tooltip">Ask <strong>Xan</strong></span>
     </div>
 
-    <!-- ====== XAN CHATBOX MODAL ====== -->
-    <div id="xan-chat-modal" class="xan-chat-modal">
+    <!-- In-world place labels (positioned from 3D) -->
+    <div class="labels" id="labels" aria-hidden="true"></div>
+
+    <!-- "Arriving at…" title card -->
+    <div class="arrival" id="arrival" aria-live="polite" aria-atomic="true">
+        <span class="arr-kicker" id="arr-kicker"></span>
+        <span class="arr-name" id="arr-name"></span>
+    </div>
+
+    <main id="main">
+
+        <!-- ═════════ I · THE WALL — hero ═════════ -->
+        <section id="hero" class="scene scene-wall" data-zone="0" aria-labelledby="hero-name">
+            <div class="scene-inner hero-grid">
+                <div class="hero-copy">
+                    <h1 id="hero-name" class="hero-name">Sanjeev</h1>
+                    <p class="hero-role">AI Engineer <i>·</i> Agentic Systems Developer</p>
+                    <p class="hero-lede">
+                        AI engineer building and testing LLM agents, MCP tool wrappers, and RAG pipelines in
+                        production — systems that are hard to fool, hard to drift, and easy to trust.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-gold" data-go="projects">View My Work</a>
+                        <a href="Sanjeevikumar_S_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost"
+                            download><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Resume</a>
+                        <a href="https://github.com/sanjeev1508" target="_blank" rel="noopener"
+                            class="btn btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/sanjeevikumar-s-737951282/" target="_blank"
+                            rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-linkedin"
+                                aria-hidden="true"></i> LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <a class="ride-cue" href="#about" data-go="about"><span>Ride south</span><i
+                    class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+        </section>
+
+        <!-- ═════════ II · WINTERFELL — about ═════════ -->
+        <section id="about" class="scene scene-winterfell" data-zone="1" aria-labelledby="about-title">
+            <div class="scene-inner side-left">
+                <header class="kingdom-head">
+                    <h2 id="about-title">Who I Am</h2>
+                    <p class="kingdom-sub">Building AI that earns trust</p>
+                </header>
+                <div class="places" role="tablist" aria-label="Places within Winterfell">
+                    <button role="tab" class="place active" id="tab-hall" aria-selected="true"
+                        aria-controls="panel-hall" data-panel="hall"><i class="fa-solid fa-fire-flame-simple"
+                            aria-hidden="true"></i> The Great Hall</button>
+                    <button role="tab" class="place" id="tab-godswood" aria-selected="false"
+                        aria-controls="panel-godswood" data-panel="godswood" tabindex="-1"><i
+                            class="fa-solid fa-tree" aria-hidden="true"></i> The Godswood</button>
+                    <button role="tab" class="place" id="tab-library" aria-selected="false"
+                        aria-controls="panel-library" data-panel="library" tabindex="-1"><i
+                            class="fa-solid fa-book-open" aria-hidden="true"></i> The Library Tower</button>
+                    <button role="tab" class="place" id="tab-armory" aria-selected="false"
+                        aria-controls="panel-armory" data-panel="armory" tabindex="-1"><i
+                            class="fa-solid fa-shield" aria-hidden="true"></i> The Armory</button>
+                </div>
+                <div class="slab place-panels">
+                    <div role="tabpanel" class="panel active" id="panel-hall" aria-labelledby="tab-hall">
+                        <p class="story">
+                            My approach: diagnose where an agent actually breaks, close the gap with a rule or an
+                            automated check rather than more prompting, and measure whether it worked before calling
+                            it done.
+                        </p>
+                        <p class="story-note">I've applied that at</p>
+                        <ul class="applied">
+                            <li><b>NeoGov</b><span>agentic SDLC governance</span></li>
+                            <li><b>BGSW</b><span>multi-agent safety triage</span></li>
+                            <li><b>SQ1 Security</b><span>RAG / MCP systems</span></li>
+                        </ul>
+                    </div>
+                    <div role="tabpanel" class="panel" id="panel-godswood" aria-labelledby="tab-godswood" hidden>
+                        <ol class="oath">
+                            <li><span>I</span>
+                                <p><b>Diagnose</b> where an agent actually breaks.</p>
+                            </li>
+                            <li><span>II</span>
+                                <p><b>Close the gap</b> with a rule or an automated check, not more prompting.</p>
+                            </li>
+                            <li><span>III</span>
+                                <p><b>Measure</b> whether it worked before calling it done.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div role="tabpanel" class="panel" id="panel-library" aria-labelledby="tab-library" hidden>
+                        <p class="story-note">Where my attention goes</p>
+                        <ul class="rune-list">
+                            <li>Agentic AI systems</li>
+                            <li>LLM engineering</li>
+                            <li>Multi-agent orchestration</li>
+                            <li>RAG pipelines</li>
+                            <li>MCP integrations</li>
+                            <li>AI security</li>
+                            <li>Intelligent automation</li>
+                            <li>Software engineering</li>
+                        </ul>
+                        <pre class="ledger" aria-label="A short ledger of what I have shipped"><code id="ledger"></code></pre>
+                    </div>
+                    <div role="tabpanel" class="panel" id="panel-armory" aria-labelledby="tab-armory" hidden>
+                        <div class="stat-grid" id="stat-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════════ III · KING'S LANDING — experience ═════════ -->
+        <section id="experience" class="scene scene-kl" data-zone="2" aria-labelledby="exp-title">
+            <div class="scene-inner side-left">
+                <header class="kingdom-head">
+                    <h2 id="exp-title">Work Experience</h2>
+                    <p class="kingdom-sub">Three houses, one chronicle</p>
+                </header>
+                <div class="chronicle">
+                    <div class="houses" id="houses" role="tablist" aria-label="Houses I have served"></div>
+                    <article class="record" id="record" role="tabpanel" aria-live="polite"></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════════ IV · DRAGONSTONE — projects ═════════ -->
+        <section id="projects" class="scene scene-dragonstone" data-zone="3" aria-labelledby="proj-title">
+            <div class="scene-inner side-left">
+                <header class="kingdom-head">
+                    <h2 id="proj-title">Featured Projects</h2>
+                    <p class="kingdom-sub">Chambers carved into the black rock</p>
+                </header>
+                <div class="chamber-filters" role="group" aria-label="Filter chambers">
+                    <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter" data-filter="llm" aria-pressed="false">LLM Alignment</button>
+                    <button class="filter" data-filter="rl" aria-pressed="false">RL Control</button>
+                    <button class="filter" data-filter="sec" aria-pressed="false">AI × Security</button>
+                </div>
+                <ol class="chambers" id="chambers"></ol>
+                <a class="more-link" href="https://github.com/sanjeev1508" target="_blank" rel="noopener"><i
+                        class="fa-brands fa-github" aria-hidden="true"></i> See all 28 repositories</a>
+            </div>
+        </section>
+
+        <!-- ═════════ V · BRAAVOS — skills ═════════ -->
+        <section id="skills" class="scene scene-braavos" data-zone="4" aria-labelledby="skills-title">
+            <div class="scene-inner side-wide">
+                <header class="kingdom-head">
+                    <h2 id="skills-title">Core Proficiencies</h2>
+                    <p class="kingdom-sub">Knowledge kept in vaults — open one to read its inscriptions</p>
+                </header>
+                <div class="vaults" id="vaults"></div>
+            </div>
+        </section>
+
+        <!-- ═════════ VI · THE CITADEL — education ═════════ -->
+        <section id="education" class="scene scene-citadel" data-zone="5" aria-labelledby="edu-title">
+            <div class="scene-inner side-right">
+                <header class="kingdom-head">
+                    <h2 id="edu-title">Education</h2>
+                    <p class="kingdom-sub">A record kept by the maesters</p>
+                </header>
+                <div class="library">
+                    <div class="shelf" id="shelf" role="tablist" aria-label="Academic tomes"></div>
+                    <article class="tome-page" id="tome-page" role="tabpanel" aria-live="polite"></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════════ VII · THE RED KEEP — achievements ═════════ -->
+        <section id="achievements" class="scene scene-throne" data-zone="6" aria-labelledby="ach-title">
+            <div class="scene-inner side-bottom">
+                <header class="kingdom-head center">
+                    <h2 id="ach-title">Achievements</h2>
+                    <p class="kingdom-sub">Victories set in iron</p>
+                </header>
+                <div class="blades" id="blades" role="tablist" aria-label="Achievements"></div>
+                <article class="decree" id="decree" role="tabpanel" aria-live="polite"></article>
+            </div>
+        </section>
+
+        <!-- ═════════ VIII · THE RAVENRY — contact ═════════ -->
+        <section id="contact" class="scene scene-ravenry" data-zone="7" aria-labelledby="contact-title">
+            <div class="scene-inner side-left">
+                <header class="kingdom-head">
+                    <h2 id="contact-title">Send a Raven</h2>
+                    <p class="kingdom-sub">Open to collaborations and relevant AI engineering opportunities</p>
+                </header>
+                <div class="raven-desk">
+                    <div class="letter letter-note">
+                        <p class="letter-head">To Sanjeev,</p>
+                        <p class="letter-body">I'm looking for research collaborations and full-time or internship roles in AI &times; Security. Feel free to reach out.</p>
+                        <p class="letter-via">Send a raven via my profiles <span aria-hidden="true">&rarr;</span></p>
+                        <p class="form-note">Pick a seal &mdash; email, LinkedIn or GitHub &mdash; and the raven flies. Nothing is stored on this site.</p>
+                    </div>
+                    <div class="seals">
+                        <a class="seal" id="seal-email" href="mailto:sanjeevikumar15@gmail.com"><i
+                                class="fa-regular fa-envelope" aria-hidden="true"></i><span>Email</span><small>sanjeevikumar15@gmail.com</small></a>
+                        <a class="seal" href="https://www.linkedin.com/in/sanjeevikumar-s-737951282/"
+                            target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"
+                                aria-hidden="true"></i><span>LinkedIn</span><small>sanjeevikumar-s</small></a>
+                        <a class="seal" href="https://github.com/sanjeev1508" target="_blank" rel="noopener"><i
+                                class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span><small>sanjeev1508</small></a>
+                        <a class="seal" href="Sanjeevikumar_S_Resume.pdf" target="_blank" rel="noopener"
+                            download><i class="fa-regular fa-file-pdf"
+                                aria-hidden="true"></i><span>Resume</span><small>PDF</small></a>
+                    </div>
+                </div>
+            </div>
+            <svg class="flying-raven" id="flying-raven" viewBox="0 0 120 60" aria-hidden="true">
+                <path class="fr-body" d="M10 34 C28 30 44 36 60 32 L80 26 L110 22 L84 32 C70 42 40 46 10 34Z" />
+                <path class="fr-wing" d="M52 32 C58 8 76 -2 100 0 C84 8 74 18 70 30Z" />
+            </svg>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Designed &amp; built by <strong>Sanjeev</strong> &nbsp;·&nbsp; 2026</p>
+        <p class="footer-quote">“Valar Dohaeris !”</p>
+    </footer>
+
+    <noscript>
+        <div class="noscript">This portfolio is an interactive experience and needs JavaScript. You can still reach me at
+            <a href="mailto:sanjeevikumar15@gmail.com">sanjeevikumar15@gmail.com</a>,
+            <a href="https://github.com/sanjeev1508">GitHub</a> or
+            <a href="https://www.linkedin.com/in/sanjeevikumar-s-737951282/">LinkedIn</a>.</div>
+    </noscript>
+
+    <!-- ═════════ XAN — the raven that answers questions ═════════ -->
+    <div id="companion-host" aria-hidden="true"></div>
+    <button id="xan-companion" class="xan-raven" type="button" aria-label="Ask Xan, the AI assistant, about Sanjeev's work"
+        aria-expanded="false" aria-controls="xan-chat-modal">
+        <img class="xan-fallback-sigil" src="my_picture.JPG" alt="" width="52" height="52">
+        <span class="xan-tooltip">Ask <strong>Xan</strong></span>
+    </button>
+
+    <div id="xan-chat-modal" class="xan-chat-modal" role="dialog" aria-label="Chat with Xan">
         <div class="xan-chat-header">
             <div class="xan-header-left">
-                <div class="xan-header-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="xan-header-icon"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i></div>
                 <div>
                     <h4>Xan</h4>
                     <span class="xan-status"><span class="xan-status-dot"></span> Online</span>
                 </div>
             </div>
-            <button id="xan-close-btn" class="xan-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <button id="xan-close-btn" class="xan-close-btn" type="button" aria-label="Close chat"><i
+                    class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
         <div id="xan-chat-messages" class="xan-chat-messages">
-            <div class="xan-message xan-ai">
-                Hey! I'm <strong>Xan</strong> — Sanjeev's AI. Ask me anything about his work, projects, or skills.
-            </div>
+            <div class="xan-message xan-ai">Hey! I'm <strong>Xan</strong> — Sanjeev's AI. Ask me anything about his work,
+                projects, or skills.</div>
         </div>
         <div class="xan-chips" id="xan-chips">
-            <button class="xan-chip">What projects has he built?</button>
-            <button class="xan-chip">Tell me about his experience</button>
-            <button class="xan-chip">What are his top skills?</button>
-            <button class="xan-chip">Is he open to work?</button>
+            <button class="xan-chip" type="button">What projects has he built?</button>
+            <button class="xan-chip" type="button">Tell me about his experience</button>
+            <button class="xan-chip" type="button">What are his top skills?</button>
+            <button class="xan-chip" type="button">Is he open to work?</button>
         </div>
         <div class="xan-chat-input-area">
             <input type="text" id="xan-chat-input" placeholder="Ask about his experience or skills..."
-                autocomplete="off">
-            <button id="xan-send-btn" class="xan-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                autocomplete="off" aria-label="Message for Xan">
+            <button id="xan-send-btn" class="xan-send-btn" type="button" aria-label="Send"><i
+                    class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
         </div>
     </div>
 
-    <script src="script.js?v=7"></script>
+    <!-- Project chamber (opened from Dragonstone) -->
+    <div class="chamber-modal" id="chamber-modal" role="dialog" aria-modal="true" aria-labelledby="ch-title" hidden>
+        <div class="chamber-room">
+            <button class="chamber-close" id="chamber-close" type="button" aria-label="Leave the chamber"><i
+                    class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div class="chamber-body" id="chamber-body"></div>
+            <div class="chamber-nav">
+                <button type="button" id="chamber-prev"><i class="fa-solid fa-arrow-left-long"
+                        aria-hidden="true"></i> Previous chamber</button>
+                <button type="button" id="chamber-next">Next chamber <i class="fa-solid fa-arrow-right-long"
+                        aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </div>
 
-
+    <script src="js/bundle.js?v=19" defer></script>
+    <script>
+        // if the script never starts (blocked, offline, old browser) don't leave the visitor on a black screen
+        setTimeout(function () {
+            if (window.__portfolioBooted) return;
+            document.documentElement.classList.add('no-webgl');
+        }, 6000);
+    </script>
 </body>
 
 </html>

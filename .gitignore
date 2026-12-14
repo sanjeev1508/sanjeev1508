@@ -71,3 +71,10 @@ desktop.ini
 _tail_fix.html
 check_browser.js
 *.log
+
+# Source frames / scratch for sprite generation (kept local)
+Frames/
+_w.html
+_z.html
+_proc.html
+_view.html

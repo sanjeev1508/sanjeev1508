@@ -18,13 +18,14 @@
 
 ## About Me
 
-AI/ML Engineer pursuing an Integrated M.Sc. in Artificial Intelligence & Machine Learning at Coimbatore Institute of Technology (CGPA 8.63). I work at the intersection of LLM alignment, agentic AI, and cybersecurity — designing systems that detect drift, resist adversarial manipulation, and remain interpretable at scale.
+AI/ML Engineer pursuing an Integrated M.Sc. in Artificial Intelligence & Machine Learning at Coimbatore Institute of Technology (CGPA 8.62). Currently an SDE Intern at NeoGov building agentic SDLC tooling, with prior internships at BGSW (functional safety, multi-agent triage) and SQ1 Security (RAG, MCP, agentic pipelines). I work at the intersection of LLM alignment, agentic AI, and cybersecurity — designing systems that detect drift, resist adversarial manipulation, and remain interpretable at scale.
 
-- 🔭 Currently building agentic workflows, LLM deviation-detection tooling, and RL-based PI controller tuning
+- 🔭 Currently building an agentic SDLC governance system at NeoGov, plus LLM deviation-detection tooling and RL-based PI controller tuning
 - 🛡️ Core interests: LLM Alignment · Agentic AI · AI × CyberSecurity · Reinforcement Learning for Control Systems
 - 🏆 1st Prize — TechStars Startup Weekend Sustainability 2024
 - 🏆 1st Place — Impairathon 2024 by StartupTN (360+ teams)
 - 🥈 Finalist — Shaastra Programming Contest, IIT Madras 2025
+- 🎓 Selected & Completed — Amazon ML Summer School 2026
 - 💬 Open to research collaborations and full-time / internship roles in AI × Security
 
 <br>
